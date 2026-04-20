@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Making Meetings Work — Homework</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf8;
+    --bg2: #f2f1ec;
+    --bg3: #e8e7e0;
+    --text: #1a1a18;
+    --text2: #5a5a54;
+    --text3: #9a9a90;
+    --border: rgba(26,26,24,0.12);
+    --border2: rgba(26,26,24,0.22);
+    --pp: #3C3489;
+    --pp-bg: #EEEDFE;
+    --pp-border: #AFA9EC;
+    --ps: #0F6E56;
+    --ps-bg: #E1F5EE;
+    --ps-border: #5DCAA5;
+    --vocab: #633806;
+    --vocab-bg: #FAEEDA;
+    --vocab-border: #EF9F27;
+    --ok: #0F6E56;
+    --ok-bg: #E1F5EE;
+    --err: #A32D2D;
+    --err-bg: #FCEBEB;
+    --err-border: #F09595;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 6rem;
+  }
+
+  .container { max-width: 720px; margin: 0 auto; }
+
+  /* Header */
+  .hero {
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 16px;
+    padding: 2.4rem 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: 30px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .htag {
+    font-size: 11px; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.75);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.1rem; font-weight: 400; line-height: 1.15;
+    margin-bottom: .4rem; color: #fff;
+  }
+  .hero p { font-size: 14px; color: rgba(255,255,255,0.55); }
+
+  /* Name field */
+  .name-block {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .name-block label { font-size: 14px; font-weight: 500; color: var(--text2); white-space: nowrap; }
+  .name-block input {
+    flex: 1; border: none; border-bottom: 1.5px solid var(--border2);
+    background: transparent; font-family: 'DM Sans', sans-serif;
+    font-size: 16px; color: var(--text); padding: 4px 0; outline: none;
+  }
+  .name-block input:focus { border-bottom-color: var(--pp); }
+
+  /* Section blocks */
+  .block {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.7rem;
+    margin-bottom: 1.2rem;
+  }
+  .sec-lbl {
+    font-size: 10px; font-weight: 500; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--text3); margin-bottom: .6rem;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif; font-size: 1.2rem;
+    font-weight: 400; margin-bottom: .9rem;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .snum {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--bg2); border: .5px solid var(--border2);
+    font-size: 12px; font-weight: 500; flex-shrink: 0; color: var(--text2);
+  }
+  .tchip {
+    font-size: 11px; color: var(--text3); background: var(--bg2);
+    border: .5px solid var(--border); padding: 2px 8px;
+    border-radius: 20px; margin-left: auto;
+  }
+  p.body { font-size: 15px; line-height: 1.75; color: var(--text); margin-bottom: .55rem; }
+
+  /* Highlights */
+  .hl { background: var(--vocab-bg); color: var(--vocab); padding: 1px 5px; border-radius: 3px; font-weight: 500; }
+  .ps-mark { background: var(--pp-bg); color: var(--pp); padding: 1px 5px; border-radius: 3px; font-weight: 500; font-style: italic; }
+  .pp-mark { background: var(--ps-bg); color: var(--ps); padding: 1px 5px; border-radius: 3px; font-weight: 500; font-style: italic; }
+
+  /* Vocabulary match */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1rem; }
+  @media(max-width:520px) { .match-grid { grid-template-columns: 1fr; } }
+  .match-col-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--text3); margin-bottom: 8px; font-weight: 500; }
+  .match-item {
+    background: var(--bg2); border: .5px solid var(--border);
+    border-radius: var(--radius-sm); padding: .65rem .95rem;
+    font-size: 14px; line-height: 1.5; cursor: pointer;
+    transition: border-color .15s, background .15s; user-select: none; color: var(--text);
+  }
+  .match-item:hover { border-color: var(--border2); }
+  .match-item.sel-p { border-color: var(--ps-border); background: var(--ps-bg); color: var(--ps); }
+  .match-item.sel-d { border-color: var(--pp-border); background: var(--pp-bg); color: var(--pp); }
+  .match-item.correct { border-color: #1D9E75; background: var(--ps-bg); color: var(--ps); pointer-events: none; }
+  .match-item.wrong { border-color: #E24B4A; background: var(--err-bg); color: var(--err); }
+  .match-num { color: var(--text3); margin-right: 5px; font-size: 13px; }
+  .match-phrase { font-weight: 500; }
+  .match-score { font-size: 13px; color: var(--text3); margin-top: .75rem; }
+
+  /* Info box */
+  .info-box {
+    background: var(--vocab-bg); border: .5px solid var(--vocab-border);
+    border-radius: var(--radius-sm); padding: .85rem 1.1rem; margin-bottom: 1rem;
+  }
+  .ib-lbl { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .09em; color: #854F0B; margin-bottom: .35rem; }
+  .info-box p { font-size: 14px; line-height: 1.6; color: var(--vocab); }
+
+  /* Gap fill */
+  .gap-q { font-size: 15px; line-height: 2.4; color: var(--text); }
+  .wline {
+    display: inline-block; border-bottom: 1.5px solid var(--border2);
+    margin: 0 4px; vertical-align: bottom; min-width: 140px;
+  }
+  .wline input {
+    border: none; background: transparent; font-family: 'DM Sans', sans-serif;
+    font-size: 15px; color: var(--text); width: 100%; outline: none;
+    padding: 2px 4px;
+  }
+  .bracket { color: var(--text3); font-weight: 500; font-size: 14px; }
+
+  /* Select questions */
+  .select-q { font-size: 15px; line-height: 2.2; color: var(--text); margin-bottom: .3rem; }
+  .select-q select {
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    border: .5px solid var(--border2); border-radius: 6px;
+    padding: 3px 8px; background: #fff; color: var(--text);
+    cursor: pointer; margin: 0 3px;
+  }
+  .select-q select.ok { border-color: #1D9E75; background: var(--ps-bg); color: var(--ps); }
+  .select-q select.err { border-color: #E24B4A; background: var(--err-bg); color: var(--err); }
+
+  /* Error correction */
+  .error-sent {
+    background: var(--bg2); border-radius: var(--radius-sm);
+    padding: .75rem 1rem; margin-bottom: .4rem;
+    font-size: 15px; line-height: 1.65; color: var(--text);
+  }
+  .err-num { font-size: 12px; color: var(--text3); margin-right: 6px; }
+  .err-mark { text-decoration: underline; text-decoration-color: #E24B4A; text-underline-offset: 3px; color: #A32D2D; font-weight: 500; }
+  .write-area-line {
+    border-bottom: 1.5px solid var(--border2); margin: .3rem 0 .9rem;
+    min-height: 28px; display: flex; align-items: flex-end;
+  }
+  .write-area-line input {
+    border: none; background: transparent; font-family: 'DM Sans', sans-serif;
+    font-size: 15px; color: var(--text); width: 100%; outline: none; padding: 4px;
+  }
+
+  /* Reading */
+  .reading-box {
+    background: var(--bg2); border-left: 2.5px solid #5DCAA5;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 1.1rem 1.4rem; font-size: 15px; line-height: 1.85;
+    color: var(--text); margin-bottom: 1rem;
+  }
+  .reading-box p+p { margin-top: .7rem; }
+  .reading-box strong { font-weight: 500; }
+
+  .comp-q { font-size: 15px; line-height: 1.6; color: var(--text); margin-bottom: .4rem; font-weight: 500; }
+
+  /* Textarea */
+  .big-ta {
+    border: .5px solid var(--border2); border-radius: var(--radius-sm);
+    min-height: 140px; width: 100%; padding: .8rem 1rem;
+    font-family: 'DM Sans', sans-serif; font-size: 15px;
+    line-height: 1.75; color: var(--text); background: #fff;
+    resize: vertical; margin-top: .75rem; outline: none;
+  }
+  .big-ta:focus { border-color: var(--ps-border); }
+
+  /* Checklist */
+  .checklist { display: flex; flex-direction: column; gap: 8px; margin-top: .8rem; }
+  .cl-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.55; color: var(--text2); }
+  .cl-box {
+    width: 17px; height: 17px; border: .5px solid var(--border2);
+    border-radius: 4px; flex-shrink: 0; margin-top: 1px; cursor: pointer;
+    background: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: #fff; transition: background .12s;
+  }
+  .cl-box.checked { background: #1D9E75; border-color: #1D9E75; }
+  .cl-box.checked::after { content: '✓'; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-family: 'DM Sans', sans-serif;
+    color: var(--text2); background: transparent;
+    border: .5px solid var(--border2); padding: 6px 14px;
+    border-radius: 6px; cursor: pointer; margin-top: .9rem; transition: background .12s;
+  }
+  .btn:hover { background: var(--bg2); }
+
+  .check-btn {
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    background: transparent; border: .5px solid var(--border2);
+    border-radius: 6px; padding: 6px 14px; cursor: pointer;
+    color: var(--text2); margin-top: .75rem; transition: background .12s;
+  }
+  .check-btn:hover { background: var(--bg2); }
+
+  /* Answer key */
+  .ak-panel {
+    margin-top: .85rem; padding: .85rem 1.1rem;
+    border: .5px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--bg2); font-size: 14px; line-height: 2;
+    color: var(--text2); display: none;
+  }
+  .ak-panel.vis { display: block; }
+  .ak-panel strong { color: var(--text); }
+
+  /* Feedback */
+  .fb { margin-top: .75rem; font-size: 13px; padding: .65rem .9rem; border-radius: 6px; display: none; }
+  .fb.vis { display: block; }
+  .fb-ok { background: var(--ok-bg); color: var(--ok); border: .5px solid var(--ps-border); }
+  .fb-err { background: #FAECE7; color: #712B13; border: .5px solid #F0997B; }
+
+  /* Submit section */
+  .submit-block {
+    background: var(--text); border-radius: var(--radius);
+    padding: 2rem; margin-top: 2rem; text-align: center;
+  }
+  .submit-block p { color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 1.2rem; line-height: 1.6; }
+  .submit-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    font-size: 15px; padding: .8rem 2rem; border-radius: 8px;
+    border: none; cursor: pointer; transition: opacity .15s;
+  }
+  .submit-btn:hover { opacity: .88; }
+  .submit-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  .submit-status {
+    margin-top: 1rem; font-size: 14px; min-height: 24px;
+  }
+  .submit-status.ok { color: #9FE1CB; }
+  .submit-status.err { color: #F0997B; }
+
+  /* Config banner */
+  .config-banner {
+    background: var(--vocab-bg); border: 1px solid var(--vocab-border);
+    border-radius: var(--radius); padding: 1.2rem 1.5rem; margin-bottom: 1.5rem;
+  }
+  .config-banner p { font-size: 14px; line-height: 1.65; color: var(--vocab); }
+  .config-banner strong { font-weight: 500; color: var(--vocab); }
+  .config-banner .url-row { display: flex; gap: 8px; margin-top: .75rem; align-items: center; }
+  .config-banner input {
+    flex: 1; border: .5px solid var(--vocab-border); border-radius: 6px;
+    padding: 6px 10px; font-family: 'DM Sans', sans-serif; font-size: 13px;
+    color: var(--text); background: #fff; outline: none;
+  }
+  .config-banner button {
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    background: var(--vocab); color: #fff; border: none;
+    padding: 6px 14px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+  }
+
+  .footer { text-align: center; font-size: 12px; color: var(--text3); margin-top: 3rem; }
+
+  @media(max-width:600px) {
+    .hero h1 { font-size: 1.6rem; }
+    .block { padding: 1.2rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Config banner — teacher pastes the script URL here -->
+  <div class="config-banner" id="config-banner">
+    <p><strong>Teacher setup:</strong> Paste your Google Apps Script Web App URL below, then click Save. This banner will disappear for the student.</p>
+    <div class="url-row">
+      <input type="text" id="script-url-input" placeholder="https://script.google.com/macros/s/YOUR_ID/exec" />
+      <button onclick="saveScriptUrl()">Save URL</button>
+    </div>
+  </div>
+
+  <!-- Hero header -->
+  <div class="hero">
+    <div class="hero-tags">
+      <span class="htag">B1+</span>
+      <span class="htag">Homework</span>
+      <span class="htag">~40 min</span>
+      <span class="htag">7 tasks</span>
+    </div>
+    <h1>Making Meetings Work</h1>
+    <p>Vocabulary · Grammar · Reading · Error Correction · Writing</p>
+  </div>
+
+  <!-- Student name -->
+  <div class="name-block">
+    <label for="student-name">Your name</label>
+    <input type="text" id="student-name" placeholder="Write your name here..." />
+  </div>
+
+  <!-- TASK 1 -->
+  <div class="block">
+    <p class="sec-lbl">Task 1 — Vocabulary</p>
+    <h2><span class="snum">1</span> Match the phrase to its definition <span class="tchip">~5 min</span></h2>
+    <p class="body">Click a phrase, then click its definition to match them.</p>
+    <div class="match-grid">
+      <div>
+        <p class="match-col-lbl">Phrases</p>
+        <div id="phrases-col"></div>
+      </div>
+      <div>
+        <p class="match-col-lbl">Definitions</p>
+        <div id="defs-col"></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:1rem">
+      <button class="btn" onclick="resetMatch()">Reset</button>
+      <button class="btn" onclick="revealMatch()">Show all answers</button>
+      <span class="match-score" id="match-score"></span>
+    </div>
+  </div>
+
+  <!-- TASK 2 -->
+  <div class="block">
+    <p class="sec-lbl">Task 2 — Vocabulary in use</p>
+    <h2><span class="snum">2</span> Fill in the gaps <span class="tchip">~7 min</span></h2>
+    <p class="body">Use the phrases below. You may need to change the verb form.</p>
+    <div class="info-box">
+      <p class="ib-lbl">Phrases to use</p>
+      <p>set the agenda &nbsp;·&nbsp; go off track &nbsp;·&nbsp; follow up &nbsp;·&nbsp; keep the minutes &nbsp;·&nbsp; come prepared</p>
+    </div>
+    <div class="gap-q">1. Before every weekly meeting, our team leader <span class="wline"><input id="t2q1" placeholder="..." /></span> and sends it to everyone the day before.</div>
+    <div class="gap-q">2. The discussion <span class="wline"><input id="t2q2" placeholder="..." /></span> badly — we spent 20 minutes talking about the office coffee machine.</div>
+    <div class="gap-q">3. Could you <span class="wline"><input id="t2q3" placeholder="..." /></span> at the meeting today? I need to focus on presenting.</div>
+    <div class="gap-q">4. I always read the agenda and review previous notes so I can <span class="wline"><input id="t2q4" placeholder="..." /></span>.</div>
+    <div class="gap-q">5. I will <span class="wline"><input id="t2q5" placeholder="..." /></span> with the new employees next week to check how the onboarding is going.</div>
+    <button class="btn" onclick="toggleAk(this)">Show answers</button>
+    <div class="ak-panel">
+      1. <strong>sets the agenda</strong><br>2. <strong>went off track</strong><br>3. <strong>keep the minutes</strong><br>4. <strong>come prepared</strong><br>5. <strong>follow up</strong>
+    </div>
+  </div>
+
+  <!-- TASK 3 -->
+  <div class="block">
+    <p class="sec-lbl">Task 3 — Grammar: choose the tense</p>
+    <h2><span class="snum">3</span> Select Past Simple or Present Perfect <span class="tchip">~8 min</span></h2>
+    <p class="body">Select the correct verb form, then check your answers.</p>
+    <div id="select-container" style="margin-top:1rem"></div>
+    <button class="check-btn" onclick="checkSelects()">Check answers</button>
+    <div id="select-fb" class="fb"></div>
+    <button class="btn" id="reset-sel-btn" style="display:none" onclick="resetSelects()">Try again</button>
+  </div>
+
+  <!-- TASK 4 -->
+  <div class="block">
+    <p class="sec-lbl">Task 4 — Grammar: open the brackets</p>
+    <h2><span class="snum">4</span> Write the correct verb form <span class="tchip">~8 min</span></h2>
+    <p class="body">Write the verb in the correct form. Be ready to explain your choice at the next lesson.</p>
+    <div style="margin-top:1rem">
+      <div class="gap-q">1. Our company <span class="wline"><input id="t4q1" placeholder="..." /></span> <span class="bracket">(introduce)</span> a new meeting policy last quarter.</div>
+      <div class="gap-q">2. Since then, the quality of our meetings <span class="wline"><input id="t4q2" placeholder="..." /></span> <span class="bracket">(improve)</span> significantly.</div>
+      <div class="gap-q">3. I <span class="wline"><input id="t4q3" placeholder="..." /></span> <span class="bracket">(never / miss)</span> a team meeting in three years.</div>
+      <div class="gap-q">4. The HR director <span class="wline"><input id="t4q4" placeholder="..." /></span> <span class="bracket">(call)</span> an emergency meeting yesterday at 9 a.m.</div>
+      <div class="gap-q">5. We <span class="wline"><input id="t4q5" placeholder="..." /></span> <span class="bracket">(not / follow up)</span> after the last meeting, so nobody knows what to do next.</div>
+      <div class="gap-q">6. <span class="wline"><input id="t4q6a" placeholder="..." /></span> the team already <span class="wline"><input id="t4q6b" placeholder="..." /></span> <span class="bracket">(set)</span> the agenda for Friday?</div>
+      <div class="gap-q">7. She <span class="wline"><input id="t4q7a" placeholder="..." /></span> <span class="bracket">(work)</span> in this department since she <span class="wline"><input id="t4q7b" placeholder="..." /></span> <span class="bracket">(join)</span> the company in 2020.</div>
+      <div class="gap-q">8. The meeting <span class="wline"><input id="t4q8a" placeholder="..." /></span> <span class="bracket">(go)</span> really well — everyone <span class="wline"><input id="t4q8b" placeholder="..." /></span> <span class="bracket">(come)</span> prepared.</div>
+    </div>
+    <button class="btn" onclick="toggleAk(this)">Show answers</button>
+    <div class="ak-panel">
+      1. <strong>introduced</strong> — specific time: last quarter → PS<br>
+      2. <strong>has improved</strong> — result ongoing since then → PP<br>
+      3. <strong>have never missed</strong> — life experience, no specific time → PP<br>
+      4. <strong>called</strong> — specific time: yesterday at 9 a.m. → PS<br>
+      5. <strong>didn't follow up</strong> — finished event → PS<br>
+      6. <strong>Has … set</strong> — result relevant now → PP<br>
+      7. <strong>has worked</strong> / <strong>joined</strong> — still here → PP; specific time 2020 → PS<br>
+      8. <strong>went</strong> / <strong>came</strong> — finished event → PS
+    </div>
+  </div>
+
+  <!-- TASK 5 -->
+  <div class="block">
+    <p class="sec-lbl">Task 5 — Error correction</p>
+    <h2><span class="snum">5</span> Find and correct the mistake <span class="tchip">~5 min</span></h2>
+    <p class="body">Each sentence has one grammar mistake. The incorrect part is underlined. Write the correct version on the line below.</p>
+    <div style="margin-top:1rem">
+      <div class="error-sent"><span class="err-num">1.</span> I <span class="err-mark">worked</span> here for five years — I really love this team.</div>
+      <div class="write-area-line"><input id="t5q1" placeholder="Correct version..." /></div>
+      <div class="error-sent"><span class="err-num">2.</span> Did you <span class="err-mark">ever try</span> to set a clear agenda before? It makes such a difference.</div>
+      <div class="write-area-line"><input id="t5q2" placeholder="Correct version..." /></div>
+      <div class="error-sent"><span class="err-num">3.</span> She <span class="err-mark">has called</span> the emergency meeting two hours ago.</div>
+      <div class="write-area-line"><input id="t5q3" placeholder="Correct version..." /></div>
+      <div class="error-sent"><span class="err-num">4.</span> We <span class="err-mark">didn't finish</span> the report yet — it's still on my desk.</div>
+      <div class="write-area-line"><input id="t5q4" placeholder="Correct version..." /></div>
+      <div class="error-sent"><span class="err-num">5.</span> Since we <span class="err-mark">have introduced</span> the new policy last year, things have got better.</div>
+      <div class="write-area-line"><input id="t5q5" placeholder="Correct version..." /></div>
+    </div>
+    <button class="btn" onclick="toggleAk(this)">Show answer key</button>
+    <div class="ak-panel">
+      1. <strong>have worked</strong> — still working here now → PP (unfinished situation)<br>
+      2. <strong>Have you ever tried</strong> — experience, no specific time → PP<br>
+      3. <strong>called</strong> — "two hours ago" = specific finished time → PS<br>
+      4. <strong>haven't finished</strong> — "yet" always goes with PP in negatives<br>
+      5. <strong>introduced</strong> — "last year" = specific finished time → PS
+    </div>
+  </div>
+
+  <!-- TASK 6 -->
+  <div class="block">
+    <p class="sec-lbl">Task 6 — Reading + grammar</p>
+    <h2><span class="snum">6</span> Read and answer <span class="tchip">~7 min</span></h2>
+    <p class="body">Read the email. Then answer the questions below in full sentences.</p>
+    <div class="reading-box">
+      <p><strong>From:</strong> Anna Petersen, HR Manager &nbsp;|&nbsp; <strong>Subject:</strong> Update on onboarding — ground staff</p>
+      <p>Hi team,</p>
+      <p>Last month, we <span class="ps-mark">launched</span> the first training cycle and <span class="ps-mark">welcomed</span> 14 new employees. The sessions <span class="ps-mark">went</span> very well.</p>
+      <p>Since then, I <span class="pp-mark">have been</span> collecting feedback. Most new starters <span class="pp-mark">have said</span> the induction was clear, but two employees <span class="pp-mark">have mentioned</span> the safety module was too long.</p>
+      <p>I <span class="pp-mark">have already spoken</span> to the training team, and we <span class="pp-mark">have agreed</span> to revise it. We <span class="ps-mark">set</span> a deadline last Tuesday — it will be ready by end of month.</p>
+      <p>Please <span class="hl">follow up</span> with your team and make sure everyone <span class="hl">comes prepared</span> to Friday's review. I will <span class="hl">set the agenda</span> and send it tomorrow morning.<br><br>Best, Anna</p>
+    </div>
+    <div style="margin-top:.5rem">
+      <p class="comp-q">1. What happened last month? (Past Simple)</p>
+      <textarea class="big-ta" id="t6q1" rows="2" placeholder="Write your answer..."></textarea>
+      <p class="comp-q" style="margin-top:.8rem">2. What has Anna done since the launch? (Present Perfect)</p>
+      <textarea class="big-ta" id="t6q2" rows="2" placeholder="Write your answer..."></textarea>
+      <p class="comp-q" style="margin-top:.8rem">3. What did the team decide about the safety module? When? (use both tenses)</p>
+      <textarea class="big-ta" id="t6q3" rows="2" placeholder="Write your answer..."></textarea>
+      <p class="comp-q" style="margin-top:.8rem">4. Find one Present Perfect and one Past Simple in the email. Explain why each is used.</p>
+      <textarea class="big-ta" id="t6q4" rows="3" placeholder="Write your answer..."></textarea>
+    </div>
+  </div>
+
+  <!-- TASK 7 -->
+  <div class="block">
+    <p class="sec-lbl">Task 7 — Writing</p>
+    <h2><span class="snum">7</span> Write a short work update <span class="tchip">~8 min</span></h2>
+    <div style="background:var(--bg2);border-radius:var(--radius-sm);padding:1rem 1.2rem;margin-bottom:1rem">
+      <p class="body">Write 6–8 sentences about a recent meeting or work situation at the airport. Imagine you are writing a short message to your manager. Include: what happened (specific time) · what has changed since · what still needs to happen.</p>
+    </div>
+    <div class="info-box">
+      <p class="ib-lbl">Target language</p>
+      <p>Use at least 3 Present Perfect and 2 Past Simple sentences. Include 3 vocabulary phrases from the lesson.</p>
+    </div>
+    <textarea class="big-ta" id="t7writing" rows="7" placeholder="Start writing here..."></textarea>
+    <div style="margin-top:1rem;border:.5px solid var(--border);border-radius:var(--radius-sm);padding:.9rem 1.1rem;background:var(--bg2)">
+      <p style="font-size:13px;font-weight:500;color:var(--text2);margin-bottom:.6rem">Self-check before submitting:</p>
+      <div class="checklist">
+        <div class="cl-item"><div class="cl-box" onclick="this.classList.toggle('checked')"></div><span>I used at least 3 Present Perfect sentences</span></div>
+        <div class="cl-item"><div class="cl-box" onclick="this.classList.toggle('checked')"></div><span>I used at least 2 Past Simple sentences</span></div>
+        <div class="cl-item"><div class="cl-box" onclick="this.classList.toggle('checked')"></div><span>I included 3 vocabulary phrases from the lesson</span></div>
+        <div class="cl-item"><div class="cl-box" onclick="this.classList.toggle('checked')"></div><span>My sentences are connected and make sense as a message</span></div>
+        <div class="cl-item"><div class="cl-box" onclick="this.classList.toggle('checked')"></div><span>I checked for spelling and punctuation</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="submit-block">
+    <p>When you have finished all tasks, click the button below to send your answers to your teacher.</p>
+    <button class="submit-btn" onclick="submitHomework()" id="submit-btn">Send to teacher</button>
+    <div class="submit-status" id="submit-status"></div>
+  </div>
+
+  <div class="footer">Speaking Booster — Business English · Homework after Lesson 1 · B1+</div>
+</div>
+
+<script>
+// ── Script URL storage ──────────────────────────────────────────────────────
+const STORAGE_KEY = 'hw_script_url';
+let SCRIPT_URL = localStorage.getItem(STORAGE_KEY) || '';
+
+function saveScriptUrl() {
+  const val = document.getElementById('script-url-input').value.trim();
+  if (!val.startsWith('https://script.google.com')) {
+    alert('Please paste a valid Google Apps Script URL (starts with https://script.google.com)');
+    return;
+  }
+  SCRIPT_URL = val;
+  localStorage.setItem(STORAGE_KEY, val);
+  document.getElementById('config-banner').style.display = 'none';
+  alert('URL saved! The banner will not show to your student.');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (SCRIPT_URL) document.getElementById('config-banner').style.display = 'none';
+  else document.getElementById('script-url-input').value = SCRIPT_URL;
+});
+
+// ── Vocab Match ─────────────────────────────────────────────────────────────
+const vocab = [
+  {id:1, phrase:"to set the agenda",   def:"to plan in advance what will be discussed in a meeting"},
+  {id:2, phrase:"to go off track",     def:"to lose focus and start discussing irrelevant things"},
+  {id:3, phrase:"to follow up",        def:"to check on progress or take action after a previous discussion"},
+  {id:4, phrase:"to keep the minutes", def:"to write an official record of what was said and decided"},
+  {id:5, phrase:"to come prepared",    def:"to arrive ready, having done relevant work in advance"},
+];
+let selPhrase = null, matched = new Set();
+let matchResult = {};
+
+function buildMatch() {
+  const pc = document.getElementById('phrases-col');
+  const dc = document.getElementById('defs-col');
+  pc.innerHTML = ''; dc.innerHTML = '';
+  const shuffled = [...vocab].sort(()=>Math.random()-.5);
+  vocab.forEach((item,i) => {
+    const p = document.createElement('div');
+    p.className = 'match-item';
+    p.dataset.id = item.id; p.dataset.type = 'phrase';
+    p.innerHTML = `<span class="match-num">${i+1}.</span><span class="match-phrase">${item.phrase}</span>`;
+    p.onclick = () => {
+      if(p.classList.contains('correct')) return;
+      document.querySelectorAll('[data-type="phrase"]').forEach(e=>e.classList.remove('sel-p'));
+      p.classList.add('sel-p'); selPhrase = p;
+    };
+    pc.appendChild(p);
+  });
+  shuffled.forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'match-item';
+    d.dataset.id = item.id; d.dataset.type = 'def';
+    d.textContent = item.def;
+    d.onclick = () => {
+      if(!selPhrase || d.classList.contains('correct')) return;
+      document.querySelectorAll('[data-type="def"]').forEach(e=>e.classList.remove('sel-d','wrong'));
+      if(selPhrase.dataset.id === d.dataset.id) {
+        selPhrase.classList.remove('sel-p'); selPhrase.classList.add('correct');
+        d.classList.add('correct');
+        const phraseText = selPhrase.querySelector('.match-phrase').textContent;
+        matchResult[phraseText] = d.textContent;
+        matched.add(selPhrase.dataset.id); selPhrase = null;
+        document.getElementById('match-score').textContent = `${matched.size} / ${vocab.length} matched`;
+      } else {
+        d.classList.add('sel-d','wrong');
+        setTimeout(()=>d.classList.remove('sel-d','wrong'), 700);
+      }
+    };
+    dc.appendChild(d);
+  });
+}
+function resetMatch(){matched.clear();selPhrase=null;matchResult={};document.getElementById('match-score').textContent='';buildMatch();}
+function revealMatch(){
+  vocab.forEach(v=>{matchResult[v.phrase]=v.def;});
+  document.querySelectorAll('[data-type="phrase"],[data-type="def"]').forEach(e=>e.classList.add('correct'));
+  matched=new Set(vocab.map(v=>String(v.id)));
+  document.getElementById('match-score').textContent=`${vocab.length} / ${vocab.length} matched`;
+}
+buildMatch();
+
+// ── Select questions ────────────────────────────────────────────────────────
+const selectQs = [
+  {before:"Last year, our airport", opts:["introduced","has introduced"], correct:"introduced", after:"a new HR management system.", note:"specific time: last year → PS"},
+  {before:"Since then, productivity", opts:["improved","has improved"], correct:"has improved", after:"by 30%.", note:"ongoing result since then → PP"},
+  {before:"", opts:["Did you ever attend","Have you ever attended"], correct:"Have you ever attended", after:"a cross-departmental briefing before?", note:"life experience → PP"},
+  {before:"We", opts:["already sent","have already sent"], correct:"have already sent", after:"the onboarding documents to all new staff.", note:"result now → PP"},
+  {before:"The safety training session", opts:["finished","has finished"], correct:"finished", after:"at 3 p.m. yesterday.", note:"specific time → PS"},
+  {before:"How long", opts:["did you work","have you worked"], correct:"have you worked", after:"in HR?", note:"situation still continuing → PP"},
+  {before:"I", opts:["didn't see","haven't seen"], correct:"haven't seen", after:"the updated shift schedule yet.", note:"'yet' → PP"},
+  {before:"The manager", opts:["called","has called"], correct:"called", after:"an emergency meeting on Monday morning.", note:"specific time → PS"},
+];
+let selectAnswers = {};
+
+function buildSelects(){
+  const c = document.getElementById('select-container'); c.innerHTML='';
+  selectQs.forEach((q,i)=>{
+    const d=document.createElement('div'); d.className='select-q';
+    const sel=document.createElement('select'); sel.id=`sq-${i}`;
+    sel.innerHTML=`<option value="">choose…</option>`+q.opts.map(o=>`<option value="${o}">${o}</option>`).join('');
+    sel.onchange=()=>{selectAnswers[`Q${i+1}`]=sel.value;};
+    if(q.before) d.innerHTML=`${q.before}&nbsp;`;
+    d.appendChild(sel);
+    d.innerHTML+=`&nbsp;${q.after}`;
+    c.appendChild(d);
+  });
+}
+function checkSelects(){
+  let ok=0; const errors=[];
+  selectQs.forEach((q,i)=>{
+    const sel=document.getElementById(`sq-${i}`);
+    sel.classList.remove('ok','err');
+    if(sel.value===q.correct){sel.classList.add('ok');ok++;}
+    else if(sel.value){sel.classList.add('err');errors.push(`Q${i+1}: <strong>${q.correct}</strong> — ${q.note}`);}
+  });
+  const fb=document.getElementById('select-fb'); fb.classList.add('vis');
+  if(ok===selectQs.length){fb.className='fb vis fb-ok';fb.textContent=`All ${ok} correct! Great work.`;}
+  else{fb.className='fb vis fb-err';fb.innerHTML=`${ok} / ${selectQs.length} correct. Review:<br>${errors.join('<br>')}`;} 
+  document.getElementById('reset-sel-btn').style.display='inline-flex';
+}
+function resetSelects(){selectAnswers={};buildSelects();const fb=document.getElementById('select-fb');fb.classList.remove('vis');fb.textContent='';document.getElementById('reset-sel-btn').style.display='none';}
+buildSelects();
+
+// ── Toggle answer key ───────────────────────────────────────────────────────
+function toggleAk(btn){
+  const p=btn.nextElementSibling;
+  p.classList.toggle('vis');
+  btn.textContent=p.classList.contains('vis')?'Hide answers':'Show answers';
+}
+
+// ── Collect all answers ─────────────────────────────────────────────────────
+function collectAnswers(){
+  const get = id => (document.getElementById(id)||{}).value||'';
+  return {
+    student_name: get('student-name'),
+    submitted_at: new Date().toLocaleString('en-GB'),
+
+    // Task 1
+    t1_match: Object.entries(matchResult).map(([p,d])=>`${p} → ${d}`).join(' | ') || '(not attempted)',
+
+    // Task 2
+    t2_q1: get('t2q1'), t2_q2: get('t2q2'), t2_q3: get('t2q3'),
+    t2_q4: get('t2q4'), t2_q5: get('t2q5'),
+
+    // Task 3
+    t3_q1:get('sq-0'),t3_q2:get('sq-1'),t3_q3:get('sq-2'),t3_q4:get('sq-3'),
+    t3_q5:get('sq-4'),t3_q6:get('sq-5'),t3_q7:get('sq-6'),t3_q8:get('sq-7'),
+
+    // Task 4
+    t4_q1:get('t4q1'),t4_q2:get('t4q2'),t4_q3:get('t4q3'),t4_q4:get('t4q4'),
+    t4_q5:get('t4q5'),t4_q6a:get('t4q6a'),t4_q6b:get('t4q6b'),
+    t4_q7a:get('t4q7a'),t4_q7b:get('t4q7b'),
+    t4_q8a:get('t4q8a'),t4_q8b:get('t4q8b'),
+
+    // Task 5
+    t5_q1:get('t5q1'),t5_q2:get('t5q2'),t5_q3:get('t5q3'),
+    t5_q4:get('t5q4'),t5_q5:get('t5q5'),
+
+    // Task 6
+    t6_q1:get('t6q1'),t6_q2:get('t6q2'),t6_q3:get('t6q3'),t6_q4:get('t6q4'),
+
+    // Task 7
+    t7_writing: get('t7writing'),
+  };
+}
+
+// ── Submit ──────────────────────────────────────────────────────────────────
+async function submitHomework(){
+  if(!SCRIPT_URL){
+    alert('The teacher has not yet set up the Google Sheets connection. Please ask your teacher.');
+    return;
+  }
+  const name = (document.getElementById('student-name').value||'').trim();
+  if(!name){ alert('Please write your name at the top before submitting.'); return; }
+
+  const btn = document.getElementById('submit-btn');
+  const status = document.getElementById('submit-status');
+  btn.disabled=true; btn.textContent='Sending...';
+  status.textContent=''; status.className='submit-status';
+
+  const data = collectAnswers();
+
+  try {
+    const resp = await fetch(SCRIPT_URL, {
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(data)
+    });
+    status.textContent = 'Sent! Your teacher will review your answers.';
+    status.className='submit-status ok';
+    btn.textContent='Submitted';
+  } catch(e){
+    status.textContent='Something went wrong. Please try again or contact your teacher.';
+    status.className='submit-status err';
+    btn.disabled=false; btn.textContent='Send to teacher';
+  }
+}
+</script>
+</body>
+</html>
